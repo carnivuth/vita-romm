@@ -69,6 +69,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
   ROMM_VITA_VERSION="${ROMM_VITA_VERSION}"
 )
 
+set(VITA_LIB "$ENV{VITASDK}/arm-vita-eabi/lib")
 target_link_libraries(${PROJECT_NAME}
   vita2d
   CURL::libcurl
@@ -77,7 +78,11 @@ target_link_libraries(${PROJECT_NAME}
   bz2
   lzma
   zstd
+  -Wl,--start-group
+  ${VITA_LIB}/libssl.a
+  ${VITA_LIB}/libcrypto.a
   pthread
+  -Wl,--end-group
   png
   jpeg
   SceAppMgr_stub
