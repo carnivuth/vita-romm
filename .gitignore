@@ -7,11 +7,13 @@ eboot.bin
 *.elf
 *.sfo
 
+
 # Local config and secrets
 config.txt
 *.local
 *.secret
 .env
+.envrc
 .env.*
 
 # Release branch excludes local/reference documentation
