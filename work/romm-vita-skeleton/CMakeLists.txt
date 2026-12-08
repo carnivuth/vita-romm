@@ -35,6 +35,7 @@ add_executable(${PROJECT_NAME}
   src/vita_fs.c
   src/vita_paths.c
   src/installer.c
+  src/sync_saves.c
   src/installer_download.c
   src/installer_psx.c
   src/installer_zip.c

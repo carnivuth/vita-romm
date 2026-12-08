@@ -180,6 +180,7 @@ static void handle_downloaded_file(AppState *state, const PlatformDef *platform,
     set_install_status(state, platform->install_mode == INSTALL_VITA ? "Downloaded" : "Installed", plan->path);
 }
 
+
 void download_selected_rom(AppState *state) {
     if (state->library.count <= 0) return;
 

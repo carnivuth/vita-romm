@@ -15,6 +15,7 @@ static void input_games(AppState *state, BitmapFont *font, unsigned int pressed)
     if (pressed & SCE_CTRL_SELECT) command_refresh_game_cover(state, font);
     if (pressed & SCE_CTRL_SQUARE) command_open_game_list(state);
     if (pressed & SCE_CTRL_CIRCLE) command_back_to_platforms(state);
+    if (pressed & SCE_CTRL_TRIANGLE) command_sync_game_save(state, font);
 }
 
 static void input_game_list(AppState *state, unsigned int pressed) {

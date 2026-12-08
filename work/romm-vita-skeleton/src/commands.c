@@ -1,6 +1,7 @@
 #include "commands.h"
 #include "cover_cache.h"
 #include "installer.h"
+#include "sync_saves.h"
 #include "library_loader.h"
 #include "livearea.h"
 #include "romm_client.h"
@@ -81,4 +82,9 @@ void command_close_game_list(AppState *state) {
 void command_download_selected(AppState *state, BitmapFont *font) {
     draw_ui(font, state);
     download_selected_rom(state);
+}
+
+void command_sync_game_save(AppState *state, BitmapFont *font) {
+    draw_ui(font, state);
+    sync_selected_rom(state);
 }

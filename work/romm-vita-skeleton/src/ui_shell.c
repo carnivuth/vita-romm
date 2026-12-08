@@ -56,6 +56,7 @@ void ui_draw_status_footer(BitmapFont *font, const AppState *state) {
             ui_draw_button_hint(font, 350, 500, "X", "Install", COLOR_GOOD);
             ui_draw_button_hint(font, 502, 500, "SEL", "Poster", COLOR_ACCENT);
             ui_draw_button_hint(font, 676, 500, "O", "Back", COLOR_WARN);
+            ui_draw_button_hint(font, 800, 500, "TRI", "Sync", COLOR_GOOD);
         } else {
             ui_draw_button_hint(font, 350, 500, "SEL", "Poster", COLOR_ACCENT);
             ui_draw_button_hint(font, 524, 500, "O", "Back", COLOR_WARN);

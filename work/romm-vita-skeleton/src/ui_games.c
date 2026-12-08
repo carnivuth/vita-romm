@@ -49,6 +49,13 @@ void ui_draw_games(BitmapFont *font, const AppState *state) {
     if (!rom->is_downloaded && !rom->is_installed) {
         ui_draw_badge(font, badge_x, 260, "Not installed", RGBA8(52, 58, 68, 255), COLOR_MUTED);
     }
+    ui_draw_badge(font,
+        badge_x + 200,
+        260,
+        (rom->is_synced)? "Synced":"Not synced",
+        (rom->is_synced)? COLOR_GOOD:RGBA8(52, 58, 68, 255),
+        (rom->is_synced)? COLOR_BG:COLOR_MUTED
+        );
 
     ui_draw_panel(438, 326, 420, 2, RGBA8(45, 56, 72, 255));
     if (state->busy) {

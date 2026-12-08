@@ -132,6 +132,7 @@ typedef struct {
     vita2d_texture *cover;
     bool is_downloaded;
     bool is_installed;
+    bool is_synced;
 } RomItem;
 
 typedef struct {

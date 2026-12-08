@@ -65,6 +65,7 @@ int parse_rom_items(const char *json, const char *platform_slug, int expected_pl
             continue;
         }
         rom->id = id;
+        rom->is_synced = false;
         rom->size_bytes = extract_size_bytes(cur, end);
         const char *file_fields[] = { "fs_name", "file_name", "filename", "path", "name" };
         if (!extract_first_string(cur, end, file_fields, 5, rom->file_name, sizeof(rom->file_name))) {

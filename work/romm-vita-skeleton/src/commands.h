@@ -14,5 +14,6 @@ void command_move_game_list(AppState *state, int delta);
 void command_select_game_from_list(AppState *state);
 void command_close_game_list(AppState *state);
 void command_download_selected(AppState *state, BitmapFont *font);
+void command_sync_game_save(AppState *state, BitmapFont *font);
 
 #endif
