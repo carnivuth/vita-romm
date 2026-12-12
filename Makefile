@@ -8,3 +8,9 @@ vita_romm.vpk: Dockerfile work/romm-vita-skeleton
 		--target vita_romm.vpk \
 		--output=. \
 		.
+
+deploy: Dockerfile work/romm-vita-skeleton
+	docker build \
+		--target deploy \
+		--build-arg VITA_IP=$${VITA_IP} \
+		.

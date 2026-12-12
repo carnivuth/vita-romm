@@ -18,7 +18,7 @@ set(VITA_VERSION "01.00")
 set(ROMM_VITA_VERSION "0.8.0")
 set(VITA_LIB "$ENV{VITASDK}/arm-vita-eabi/lib")
 
-set(VITA_IP "" CACHE STRING "PS Vita IP address for FTP/vitacompanion deploy")
+set(VITA_IP "$ENV{VITA_IP}" CACHE STRING "PS Vita IP address for FTP/vitacompanion deploy")
 set(VITA_FTP_PORT "1337" CACHE STRING "PS Vita FTP port")
 
 find_package(CURL REQUIRED)
@@ -131,7 +131,7 @@ vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} eboot.bin
 
 if(VITA_IP)
   add_custom_target(send-vpk
-    COMMAND curl -T "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.vpk" "ftp://${VITA_IP}:${VITA_FTP_PORT}/ux0:data/"
+    COMMAND curl -T "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.vpk" "ftp://${VITA_IP}:${VITA_FTP_PORT}/ux0:downloads/"
     DEPENDS ${PROJECT_NAME}.vpk-vpk
     COMMENT "Uploading ${PROJECT_NAME}.vpk to VitaShell FTP ux0:data/"
   )

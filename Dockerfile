@@ -8,6 +8,8 @@ COPY work/romm-vita-skeleton/test /workspace/test
 
 FROM deps AS build
 WORKDIR /workspace
+ARG VITA_IP
+ENV VITA_IP=${VITA_IP}
 RUN cmake -B build -DCMAKE_BUILD_TYPE=Release
 RUN cmake --build build --verbose
 
@@ -17,6 +19,11 @@ RUN cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1
 
 FROM scratch AS vita_romm.vpk
 COPY --from=build /workspace/build/vita_romm.vpk /
+
+FROM build AS deploy
+ARG VITA_IP
+ENV VITA_IP=${VITA_IP}
+RUN cmake --build build --target send-vpk
 
 FROM scratch AS compile_commands.json
 COPY --from=generate-commands /workspace/compile_commands.json /
