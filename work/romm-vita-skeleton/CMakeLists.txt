@@ -16,15 +16,15 @@ set(VITA_APP_NAME "Vita RomM")
 set(VITA_TITLEID "ROMM00001")
 set(VITA_VERSION "01.00")
 set(ROMM_VITA_VERSION "0.8.0")
+set(VITA_LIB "$ENV{VITASDK}/arm-vita-eabi/lib")
 
 set(VITA_IP "" CACHE STRING "PS Vita IP address for FTP/vitacompanion deploy")
 set(VITA_FTP_PORT "1337" CACHE STRING "PS Vita FTP port")
 
 find_package(CURL REQUIRED)
 
-add_executable(${PROJECT_NAME}
+set(SOURCE_FILES
   src/cJSON.c
-  src/main.c
   src/app.c
   src/app_error.c
   src/app_state.c
@@ -62,17 +62,7 @@ add_executable(${PROJECT_NAME}
   src/zip_layout.c
 )
 
-target_compile_options(${PROJECT_NAME} PRIVATE
-  -Wall
-  -Wextra
-)
-
-target_compile_definitions(${PROJECT_NAME} PRIVATE
-  ROMM_VITA_VERSION="${ROMM_VITA_VERSION}"
-)
-
-set(VITA_LIB "$ENV{VITASDK}/arm-vita-eabi/lib")
-target_link_libraries(${PROJECT_NAME}
+set(LIBRARIES
   vita2d
   CURL::libcurl
   zip
@@ -103,6 +93,21 @@ target_link_libraries(${PROJECT_NAME}
   SceSsl_stub
   SceSysmodule_stub
   m
+)
+
+add_executable(${PROJECT_NAME} src/main.c ${SOURCE_FILES})
+
+target_compile_options(${PROJECT_NAME} PRIVATE
+  -Wall
+  -Wextra
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+  ROMM_VITA_VERSION="${ROMM_VITA_VERSION}"
+)
+
+target_link_libraries(${PROJECT_NAME}
+  ${LIBRARIES}
 )
 
 vita_create_self(eboot.bin ${PROJECT_NAME} UNSAFE)
@@ -137,25 +142,4 @@ if(VITA_IP)
     COMMENT "Uploading eboot.bin to installed app ${VITA_TITLEID}"
   )
 endif()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

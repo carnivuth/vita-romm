@@ -8,5 +8,3 @@ vita_romm.vpk: Dockerfile work/romm-vita-skeleton
 		--target vita_romm.vpk \
 		--output=. \
 		.
-
-
