@@ -23,6 +23,7 @@ set(VITA_FTP_PORT "1337" CACHE STRING "PS Vita FTP port")
 find_package(CURL REQUIRED)
 
 add_executable(${PROJECT_NAME}
+  src/cJSON.c
   src/main.c
   src/app.c
   src/app_error.c
