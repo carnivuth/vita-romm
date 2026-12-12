@@ -94,8 +94,9 @@ typedef enum {
 } PlatformIconIndex;
 
 typedef struct {
-    char label[96];
-    char slug[40];
+
+    char *label;
+    char *slug;
     char path[160];
     char icon_path[160];
     int id;
@@ -217,6 +218,7 @@ struct AppState {
     char server_url[256];
     char api_token[256];
     char vita_install_dir[160];
+    char vita_save_dir[160];
     char vita_download_dir[160];
     char vita_app_dir[80];
     char vita_patch_dir[80];

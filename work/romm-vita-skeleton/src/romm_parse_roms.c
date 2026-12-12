@@ -1,7 +1,9 @@
 #include "json_utils.h"
 #include "util.h"
+#include "cJSON.h"
 
 int extract_collection_count(const char *json) {
+
     int value = 0;
     const char *end = json + strlen(json);
     if (extract_int(json, end, "total", &value) && value >= 0) return value;

@@ -6,6 +6,19 @@
 #include "util.h"
 #include "vita_fs.h"
 
+void make_absolute_url(char *dst, size_t dst_size, const AppState *state, const char *maybe_path) {
+    if (starts_with(maybe_path, "http://") || starts_with(maybe_path, "https://")) {
+        snprintf(dst, dst_size, "%s", maybe_path);
+    } else if (starts_with(maybe_path, "/")) {
+        build_api_url(dst, dst_size, state, maybe_path);
+    } else {
+        char path[384];
+        snprintf(path, sizeof(path), "/%s", maybe_path);
+        build_api_url(dst, dst_size, state, path);
+    }
+    escape_url_spaces(dst, dst_size);
+}
+
 static CURLcode get_platform_roms_page_into(AppState *state, int platform_id, const char *slug, int limit, int offset, char *response, long *http_out) {
     char url[380];
     char path[160];
@@ -41,10 +54,6 @@ static CURLcode get_platform_roms_page_into(AppState *state, int platform_id, co
     return last_c;
 }
 
-static CURLcode get_platform_roms_page(AppState *state, int platform_id, const char *slug, int limit, int offset, long *http_out) {
-    return get_platform_roms_page_into(state, platform_id, slug, limit, offset, http_response, http_out);
-}
-
 CURLcode romm_get_platform_roms_page_fast(AppState *state, CURL *curl, int platform_id, int limit, int offset, char *response, long *http_out) {
     char url[380];
     char path[160];
@@ -58,38 +67,6 @@ CURLcode romm_get_platform_roms_page_fast(AppState *state, CURL *curl, int platf
 
 unsigned long long vita_now_ms(void) {
     return (unsigned long long)(sceKernelGetProcessTimeWide() / 1000ULL);
-}
-
-int romm_get_platform_rom_count(AppState *state, const PlatformDef *platform, long *http_out) {
-    int total = 0;
-    int ids = platform->id_count > 0 ? platform->id_count : 1;
-    for (int i = 0; i < ids; i++) {
-        int platform_id = platform->id_count > 0 ? platform->ids[i] : platform->id;
-        CURLcode c = get_platform_roms_page(state, platform_id, platform->slug, 50, 0, http_out);
-        if (c != CURLE_OK || *http_out != 200) continue;
-        int api_total = extract_collection_count(http_response);
-        int page_count = count_roms_for_platform(http_response, platform_id);
-        if (api_total > 0) total += api_total;
-        else total += page_count;
-    }
-    char detail[320];
-    snprintf(detail, sizeof(detail), "slug=%s label=%s id=%d ids=%d rom_count=%d",
-        platform->slug, platform->label, platform->id, platform->id_count, total);
-    log_event("platform count", detail);
-    return total;
-}
-
-void make_absolute_url(char *dst, size_t dst_size, const AppState *state, const char *maybe_path) {
-    if (starts_with(maybe_path, "http://") || starts_with(maybe_path, "https://")) {
-        snprintf(dst, dst_size, "%s", maybe_path);
-    } else if (starts_with(maybe_path, "/")) {
-        build_api_url(dst, dst_size, state, maybe_path);
-    } else {
-        char path[384];
-        snprintf(path, sizeof(path), "/%s", maybe_path);
-        build_api_url(dst, dst_size, state, path);
-    }
-    escape_url_spaces(dst, dst_size);
 }
 
 static bool get_rom_detail_json(AppState *state, int rom_id, char *response, long *http_out) {

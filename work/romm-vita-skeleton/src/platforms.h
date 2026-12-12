@@ -2,7 +2,7 @@
 #define VITA_ROMM_PLATFORMS_H
 
 #include "app_types.h"
+#include "cJSON.h"
 
-void configure_platform(AppState *state, PlatformDef *platform);
-
+void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platform);
 #endif

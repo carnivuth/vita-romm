@@ -1,45 +1,12 @@
 #include "library_loader.h"
+#include "cJSON.h"
 #include "config.h"
-#include "cover_cache.h"
-#include "http_buffer.h"
 #include "net.h"
+#include "http_buffer.h"
 #include "platforms.h"
 #include "romm_client.h"
 #include "romm_parser.h"
 #include "vita_fs.h"
-
-static void add_platform_id(PlatformDef *platform, int id) {
-    if (id < 0) return;
-    for (int i = 0; i < platform->id_count; i++) {
-        if (platform->ids[i] == id) return;
-    }
-    if (platform->id_count < MAX_PLATFORM_IDS) platform->ids[platform->id_count++] = id;
-}
-
-static void add_configured_platform(AppState *state, const PlatformDef *raw) {
-    PlatformDef platform = *raw;
-    configure_platform(state, &platform);
-    if (!platform.known) return;
-
-    for (int i = 0; i < state->catalog.count; i++) {
-        if (strcmp(state->catalog.platforms[i].slug, platform.slug) == 0) {
-            add_platform_id(&state->catalog.platforms[i], platform.id);
-            return;
-        }
-    }
-
-    if (state->catalog.count < MAX_PLATFORMS) {
-        state->catalog.platforms[state->catalog.count++] = platform;
-    }
-}
-
-static void load_platform_catalog(AppState *state, const char *json) {
-    PlatformDef raw[MAX_PLATFORMS];
-    int count = parse_platform_defs(json, raw, MAX_PLATFORMS);
-    state->catalog.count = 0;
-    state->catalog.selected = 0;
-    for (int i = 0; i < count; i++) add_configured_platform(state, &raw[i]);
-}
 
 void load_platforms_and_roms(AppState *state) {
     state->busy = true;
@@ -47,48 +14,41 @@ void load_platforms_and_roms(AppState *state) {
     snprintf(state->detail, sizeof(state->detail), "GET /api/platforms");
 
     char url[360];
-    long http = 0;
+    long http_code = 0;
+    cJSON   *json_response = NULL;
+    char *http_response = (char *)malloc(HTTP_RESPONSE_MAX + 1);
+
+    // make api call to romm server to get platforms
     build_api_url(url, sizeof(url), state, "/api/platforms");
-    CURLcode c = http_get(state, url, http_response, &http);
-    if (c != CURLE_OK || http != 200) {
+    CURLcode c = http_get(state, url, http_response, &http_code);
+    if (c != CURLE_OK || http_code != 200) {
         snprintf(state->status, sizeof(state->status), "RomM API error");
-        snprintf(state->detail, sizeof(state->detail), "platforms: %s / %ld", curl_easy_strerror(c), http);
+        snprintf(state->detail, sizeof(state->detail), "platforms: %s / %ld", curl_easy_strerror(c), http_code);
         state->busy = false;
         return;
     }
-    load_platform_catalog(state, http_response);
+
+    // parse the json response, loop the json array and add elements to the state.catalog.platform array
+    json_response = cJSON_Parse(http_response);
+    log_event("http_response", http_response);
+    log_event("json_response", cJSON_Print(json_response));
+
+    cJSON *json_platform = NULL;
+    int platform_index =0;
+    cJSON_ArrayForEach(json_platform,json_response){
+      log_event("parsing platform:", cJSON_Print(json_platform));
+      parse_platform_from_json(state,json_platform,&(state->catalog.platforms[platform_index]));
+      platform_index++;
+    }
+    free(json_response);
+
+    state->catalog.count = platform_index;
+    state->catalog.selected = 0;
     if (state->catalog.count <= 0) {
         snprintf(state->status, sizeof(state->status), "No platforms");
         snprintf(state->detail, sizeof(state->detail), "RomM returned no platforms");
         state->busy = false;
         return;
-    }
-
-    for (int p = 0; p < state->catalog.count; p++) {
-        state->catalog.platforms[p].rom_count = 0;
-        if (state->catalog.platforms[p].id < 0) continue;
-        snprintf(state->status, sizeof(state->status), "Loading %s", state->catalog.platforms[p].label);
-
-        state->catalog.platforms[p].rom_count = romm_get_platform_rom_count(state, &state->catalog.platforms[p], &http);
-    }
-
-    int out = 0;
-    for (int i = 0; i < state->catalog.count; i++) {
-        if (state->catalog.platforms[i].rom_count <= 0) continue;
-        if (out != i) state->catalog.platforms[out] = state->catalog.platforms[i];
-        out++;
-    }
-    state->catalog.count = out;
-    if (state->catalog.selected >= state->catalog.count) state->catalog.selected = 0;
-    if (state->catalog.count <= 0) {
-        snprintf(state->status, sizeof(state->status), "No games");
-        snprintf(state->detail, sizeof(state->detail), "No RomM platforms have games");
-        state->busy = false;
-        return;
-    }
-
-    for (int i = 0; i < state->catalog.count; i++) {
-        load_cached_platform_icon(state, &state->catalog.platforms[i]);
     }
 
     char detail[160];

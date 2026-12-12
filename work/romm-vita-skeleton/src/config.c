@@ -89,6 +89,7 @@ void init_defaults(AppState *state) {
     snprintf(state->server_url, sizeof(state->server_url), "http://example.com/");
     snprintf(state->vita_install_dir, sizeof(state->vita_install_dir), CONFIG_DIR "/downloads/psvita");
     snprintf(state->vita_download_dir, sizeof(state->vita_download_dir), CONFIG_DIR "/downloads/psvita");
+    snprintf(state->vita_save_dir, sizeof(state->vita_save_dir), "ux0:user/00/savedata");
     snprintf(state->vita_app_dir, sizeof(state->vita_app_dir), "ux0:app");
     snprintf(state->vita_patch_dir, sizeof(state->vita_patch_dir), "ux0:patch");
     snprintf(state->vita_repatch_dir, sizeof(state->vita_repatch_dir), "ux0:rePatch");
