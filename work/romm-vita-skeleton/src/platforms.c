@@ -56,6 +56,7 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
   }else{
     platform->support_level = SUPPORT_UNTESTED;
     platform->known = false;
+    platform->icon_index = ICON_FALLBACK;
   }
 
   load_cached_platform_icon(state, platform);
