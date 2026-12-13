@@ -20,8 +20,7 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
   if (strcmp(platform->slug,"psvita") == 0) {
     snprintf(platform->path, sizeof(platform->path), "%s", state->vita_download_dir);
     platform->install_mode = INSTALL_VITA;
-    mark_known_platform(platform, SUPPORT_MANAGED, ICON_PSVITA);
-    platform->path_configured = true;
+    mark_known_platform(platform, SUPPORT_MANAGED, ICON_PSVITA); platform->path_configured = true;
 
   }else if (strcmp(platform->slug,"psp") == 0) {
     snprintf(platform->path, sizeof(platform->path), "%s", state->psp_install_dir);
@@ -59,7 +58,10 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
     platform->icon_index = ICON_FALLBACK;
   }
 
-  load_cached_platform_icon(state, platform);
+
+  snprintf(platform->icon_path, sizeof(platform->icon_path), "%s/%s.%s", PLATFORM_ICON_CACHE_DIR, platform->slug, ".svg");
+  snprintf(platform->icon_url, sizeof(platform->icon_url), "%s/assets/platforms/%s.%s", state->server_url,platform->slug, ".svg");
+  load_and_cache_icon(state,platform->icon_url,platform->icon_path,&(platform->icon));
 
 }
 

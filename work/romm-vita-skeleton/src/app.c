@@ -81,7 +81,6 @@ static void app_frame(BitmapFont *font, unsigned int *old_buttons) {
     *old_buttons = pad.buttons;
 
     input_handle(&state, font, pressed);
-    if (!state.busy && state.view == VIEW_GAMES) ensure_current_cover_loading(&state);
 
     app_state_sync_views(&state);
     draw_ui(font, &state);

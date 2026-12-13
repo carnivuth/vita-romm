@@ -19,41 +19,6 @@ void make_absolute_url(char *dst, size_t dst_size, const AppState *state, const 
     escape_url_spaces(dst, dst_size);
 }
 
-static CURLcode get_platform_roms_page_into(AppState *state, int platform_id, const char *slug, int limit, int offset, char *response, long *http_out) {
-    char url[380];
-    char path[160];
-    const char *formats[] = {
-        "/api/roms?platform_ids=%d&limit=%d&offset=%d",
-        "/api/roms?platform_id=%d&limit=%d&offset=%d",
-        "/api/roms?platform=%d&limit=%d&offset=%d"
-    };
-    CURLcode last_c = CURLE_OK;
-    long last_http = 0;
-
-    for (int i = 0; i < 3; i++) {
-        snprintf(path, sizeof(path), formats[i], platform_id, limit, offset);
-        build_api_url(url, sizeof(url), state, path);
-        last_c = http_get(state, url, response, http_out);
-        last_http = *http_out;
-        if (last_c != CURLE_OK || *http_out != 200) continue;
-
-        int objects = count_rom_objects(response);
-        int matched = count_roms_for_platform(response, platform_id);
-        int total = extract_collection_count(response);
-        if (offset == 0) {
-            char detail[360];
-            snprintf(detail, sizeof(detail),
-                "slug=%s id=%d query=%d http=%ld total=%d objects=%d matched=%d",
-                slug, platform_id, i, *http_out, total, objects, matched);
-            log_event("platform probe", detail);
-        }
-        if (matched > 0 || objects == 0 || total == 0) return last_c;
-    }
-
-    *http_out = last_http;
-    return last_c;
-}
-
 CURLcode romm_get_platform_roms_page_fast(AppState *state, CURL *curl, int platform_id, int limit, int offset, char *response, long *http_out) {
     char url[380];
     char path[160];

@@ -1,4 +1,6 @@
 #include "roms.h"
+#include "vita_fs.h"
+#include "cover_cache.h"
 #include "app_types.h"
 #include "cJSON.h"
 
@@ -13,5 +15,14 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
   rom->is_downloaded = false;
   rom->is_installed = false;
   rom->is_synced = false;
+
+  // check if rom has values, unload them to avoid strange behaviour
+  if (rom->cover != NULL) {
+    //vita2d_free_texture(rom->cover);
+    //rom->cover = NULL;
+  }
+
+  load_and_cache_icon(state, rom->cover_url, rom->cover_path, &(rom->cover));
+  if(!rom->cover) log_event("error","asdrubale");
 }
 

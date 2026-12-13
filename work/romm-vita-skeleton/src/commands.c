@@ -16,11 +16,6 @@ static RomItem *selected_rom(AppState *state) {
     return &state->library.roms[state->library.selected];
 }
 
-static void select_rom(AppState *state, int delta) {
-    if (!has_games(state)) return;
-    state->library.selected = (state->library.selected + state->library.count + delta) % state->library.count;
-}
-
 void command_select_platform(AppState *state, int delta) {
     if (state->catalog.count <= 0) return;
     state->catalog.selected = (state->catalog.selected + state->catalog.count + delta) % state->catalog.count;
@@ -28,8 +23,8 @@ void command_select_platform(AppState *state, int delta) {
 
 void command_open_selected_platform(AppState *state, BitmapFont *font) {
     if (state->catalog.count <= 0) return;
-    draw_ui(font, state);
     load_games(state, state->catalog.selected);
+    draw_ui(font, state);
 }
 
 void command_refresh_livearea(AppState *state, BitmapFont *font) {
@@ -38,14 +33,17 @@ void command_refresh_livearea(AppState *state, BitmapFont *font) {
 }
 
 void command_browse_game(AppState *state, int delta) {
-    select_rom(state, delta);
-    load_current_cover_from_cache(state);
+    if (!has_games(state)) return;
+    state->library.selected = (state->library.selected + state->library.count + delta) % state->library.count;
 }
 
 void command_refresh_game_cover(AppState *state, BitmapFont *font) {
     (void)font;
     if (!has_games(state)) return;
-    refresh_current_cover(state);
+    load_and_cache_icon(state,
+        state->library.roms[state->library.selected].cover_url,
+        state->library.roms[state->library.selected].cover_path,
+        &(state->library.roms[state->library.selected].cover));
 }
 
 void command_open_game_list(AppState *state) {
@@ -61,9 +59,6 @@ void command_back_to_platforms(AppState *state) {
     snprintf(state->detail, sizeof(state->detail), "Choose platform");
 }
 
-void command_move_game_list(AppState *state, int delta) {
-    select_rom(state, delta);
-}
 
 void command_select_game_from_list(AppState *state) {
     RomItem *rom = selected_rom(state);
@@ -72,7 +67,6 @@ void command_select_game_from_list(AppState *state) {
     state->view = VIEW_GAMES;
     load_rom_metadata_from_detail(state, rom);
     update_rom_status(state, state->library.selected);
-    load_current_cover_from_cache(state);
 }
 
 void command_close_game_list(AppState *state) {

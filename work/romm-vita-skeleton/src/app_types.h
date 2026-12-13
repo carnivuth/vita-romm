@@ -99,6 +99,7 @@ typedef struct {
     char *slug;
     char path[160];
     char icon_path[160];
+    char icon_url[160];
     int id;
     int ids[MAX_PLATFORM_IDS];
     int id_count;

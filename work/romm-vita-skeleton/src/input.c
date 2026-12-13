@@ -19,8 +19,8 @@ static void input_games(AppState *state, BitmapFont *font, unsigned int pressed)
 }
 
 static void input_game_list(AppState *state, unsigned int pressed) {
-    if (pressed & SCE_CTRL_UP) command_move_game_list(state, -1);
-    if (pressed & SCE_CTRL_DOWN) command_move_game_list(state, 1);
+    if (pressed & SCE_CTRL_UP) command_browse_game(state, -1);
+    if (pressed & SCE_CTRL_DOWN) command_browse_game(state, 1);
     if (pressed & SCE_CTRL_CROSS) command_select_game_from_list(state);
     if (pressed & (SCE_CTRL_CIRCLE | SCE_CTRL_SQUARE)) command_close_game_list(state);
 }
