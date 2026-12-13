@@ -86,5 +86,5 @@ void command_download_selected(AppState *state, BitmapFont *font) {
 
 void command_sync_game_save(AppState *state, BitmapFont *font) {
     draw_ui(font, state);
-    sync_selected_rom(state);
+    sync_rom(state,state->library.roms[state->library.selected]);
 }

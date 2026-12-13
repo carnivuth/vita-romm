@@ -1,4 +1,5 @@
 #include "net.h"
+#include "curl/curl.h"
 #include "ui.h"
 #include "ui_resources.h"
 
@@ -20,12 +21,21 @@ void refresh_network(AppState *state) {
     if (sceNetCtlInetGetState(&s) < 0 || s != SCE_NETCTL_STATE_CONNECTED) {
         snprintf(state->network_status, sizeof(state->network_status), "Not connected");
         state->ip_address[0] = '\0';
+        state->mac_address[0] = '\0';
         return;
     }
     SceNetCtlInfo info;
     memset(&info, 0, sizeof(info));
     if (sceNetCtlInetGetInfo(SCE_NETCTL_INFO_GET_IP_ADDRESS, &info) >= 0) {
+        snprintf(state->hostname, sizeof(state->hostname), "%s", info.dhcp_hostname);
         snprintf(state->ip_address, sizeof(state->ip_address), "%s", info.ip_address);
+        snprintf(state->mac_address, sizeof(state->ip_address), "%02X:%02X:%02X:%02X:%02X:%02X",
+            info.ether_addr.data[0],
+            info.ether_addr.data[1],
+            info.ether_addr.data[2],
+            info.ether_addr.data[3],
+            info.ether_addr.data[4],
+            info.ether_addr.data[5]);
     }
     snprintf(state->network_status, sizeof(state->network_status), "Connected");
 }
@@ -106,7 +116,6 @@ static struct curl_slist *setup_headers(CURL *curl, const AppState *state, const
     }
     return headers;
 }
-
 CURLcode http_get(AppState *state, const char *url, char *response, long *code_out) {
     response[0] = '\0';
     *code_out = 0;
@@ -115,6 +124,24 @@ CURLcode http_get(AppState *state, const char *url, char *response, long *code_o
     struct curl_slist *headers = setup_headers(curl, state, url);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_string_cb);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, response);
+    CURLcode code = curl_easy_perform(curl);
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, code_out);
+    curl_easy_cleanup(curl);
+    if (headers) curl_slist_free_all(headers);
+    return code;
+}
+
+CURLcode http_post(AppState *state, const char *url, char *body, char *response, long *code_out) {
+    response[0] = '\0';
+    *code_out = 0;
+    CURL *curl = curl_easy_init();
+    if (!curl) return CURLE_FAILED_INIT;
+    struct curl_slist *headers = setup_headers(curl, state, url);
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_string_cb);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, response);
+    curl_easy_setopt(curl, CURLOPT_POST, 1L);
+    curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body);
+    curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, (long)strlen(body));
     CURLcode code = curl_easy_perform(curl);
     curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, code_out);
     curl_easy_cleanup(curl);

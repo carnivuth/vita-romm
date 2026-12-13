@@ -3,6 +3,7 @@
 
 #include "app_types.h"
 
-void sync_selected_rom(AppState *state);
+void sync_rom(AppState *state,RomItem rom);
+void register_device(AppState *state);
 
 #endif

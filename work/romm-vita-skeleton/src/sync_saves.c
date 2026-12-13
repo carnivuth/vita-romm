@@ -1,35 +1,63 @@
 #include "app_types.h"
 #include "net.h"
+#include "vita_fs.h"
 #include "config.h"
 #include "cJSON.h"
+#include <psp2/net/net.h>
 
-void sync_selected_rom(AppState *state) {
+void register_device(AppState *state ) {
+
+    // make api call to romm server to register device
+    char url[360];
+    long http_code = 0;
+    cJSON   *json_response = NULL;
+    char *http_response = (char *)malloc(HTTP_RESPONSE_MAX + 1);
+    build_api_url(url, sizeof(url), state, "/api/devices");
+
+    cJSON * json_body = cJSON_CreateObject();
+    cJSON_AddStringToObject(json_body, "name", "PlayStation Vita");
+    cJSON_AddStringToObject(json_body, "platform", "sony Playstation Vita");
+    cJSON_AddStringToObject(json_body, "client", APP_TITLE);
+    cJSON_AddStringToObject(json_body, "client_version", ROMM_VITA_VERSION);
+    cJSON_AddStringToObject(json_body, "hostname", state->hostname);
+    cJSON_AddStringToObject(json_body, "mac_address", state->mac_address);
+    cJSON_AddStringToObject(json_body, "sync_mode", "api");
+    char* json_body_string = cJSON_Print(json_body);
+
+    log_event("device registration json body:",json_body_string);
+    CURLcode c = http_post(state, url,json_body_string, http_response, &http_code);
+    if (c != CURLE_OK || http_code != 200) {
+        snprintf(state->status, sizeof(state->status), "RomM API error");
+        snprintf(state->detail, sizeof(state->detail), "register device: %s / %ld", curl_easy_strerror(c), http_code);
+        state->busy = false;
+        cJSON_Delete(json_body);
+        free(http_response);
+        return;
+    }
+    log_event("http_response", http_response);
+
+    // parse the json response
+    json_response = cJSON_Parse(http_response);
+    free(http_response);
+    log_event("json_response", cJSON_Print(json_response));
+
+    // get device_id from response to start the negotiation protocol https://docs.romm.app/latest/developers/device-sync-protocol/
+    state->device_id = cJSON_GetStringValue(cJSON_GetObjectItem(json_response, "device_id"));
+    cJSON_Delete(json_response);
+
+}
+
+void negotiate_sync(AppState * state, RomItem rom){
+  // prepare save data for server upload, this should be platform specific based on the savefile layout (directory/single file)
+  // important parameter is the updated_at that it's used from the server to understand if the local file is newer
+  return;
+}
+
+void sync_rom(AppState *state,RomItem rom) {
     if (state->library.count <= 0) return;
     state->busy=true;
-
-    cJSON   *last_save, *user_saves, *json_data = NULL;
-    char  rom_save_download_url[380], rom_data_url[380], path[380];
-    char *updated_at,*download_path;
-    CURLcode c;
-    long http_return_code = 0;
-    char *response = (char *)malloc(HTTP_RESPONSE_MAX + 1);
-    PlatformDef *platform = &state->catalog.platforms[state->catalog.selected];
-    RomItem *rom = &state->library.roms[state->library.selected];
-
-    // download rom data from romm api
-    snprintf(path, sizeof(path),"/api/roms/%d", rom->id);
-    build_api_url(rom_data_url, sizeof(rom_data_url), state, path);
-    c = http_get(state, rom_data_url, response, &http_return_code);
-    json_data = cJSON_ParseWithLength(response, sizeof(response));
-
-    // get last save for the selected rom
-    user_saves = cJSON_GetObjectItem(json_data, "user_saves");
-    last_save = cJSON_GetArrayItem(user_saves, -1);
-    updated_at = cJSON_GetStringValue(cJSON_GetObjectItem(json_data, "updated_at"));
-    download_path = cJSON_GetStringValue(cJSON_GetObjectItem(json_data, "download_path"));
-    build_api_url(rom_save_download_url, sizeof(rom_save_download_url), state, download_path);
-    //c = http_download(state, rom_data_url, , &http_return_code);
-
-    state->busy=true;
+    register_device(state);
+    negotiate_sync(state,rom);
+    state->busy=false;
 
 }

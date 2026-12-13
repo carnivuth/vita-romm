@@ -233,9 +233,12 @@ struct AppState {
     int platform_path_count;
 
     char status[256];
+    char *device_id;
     char detail[256];
     char network_status[96];
     char ip_address[64];
+    char mac_address[64];
+    char hostname[256];
 
     PlatformCatalog catalog;
     LibraryState library;

@@ -27,10 +27,11 @@ void load_platforms_and_roms(AppState *state) {
         state->busy = false;
         return;
     }
+    log_event("http_response", http_response);
 
     // parse the json response, loop the json array and add elements to the state.catalog.platform array
     json_response = cJSON_Parse(http_response);
-    log_event("http_response", http_response);
+    free(http_response);
     log_event("json_response", cJSON_Print(json_response));
 
     cJSON *json_platform = NULL;
