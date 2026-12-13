@@ -70,7 +70,7 @@ static void app_boot_library(BitmapFont *font) {
     draw_ui(font, &state);
     sceDisplayWaitVblankStart();
     sceKernelDelayThread(3000000);
-    load_platforms_and_roms(&state);
+    load_platforms(&state);
 }
 
 static void app_frame(BitmapFont *font, unsigned int *old_buttons) {

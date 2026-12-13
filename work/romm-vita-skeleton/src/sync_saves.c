@@ -24,16 +24,20 @@ void register_device(AppState *state ) {
     cJSON_AddStringToObject(json_body, "sync_mode", "api");
     char* json_body_string = cJSON_Print(json_body);
 
-    log_event("device registration json body:",json_body_string);
+    log_event("device registration json body",json_body_string);
     CURLcode c = http_post(state, url,json_body_string, http_response, &http_code);
-    if (c != CURLE_OK || http_code != 200) {
+    if (c != CURLE_OK || (http_code != 200 && http_code != 201)) {
         snprintf(state->status, sizeof(state->status), "RomM API error");
         snprintf(state->detail, sizeof(state->detail), "register device: %s / %ld", curl_easy_strerror(c), http_code);
+        log_event("device registration failed",curl_easy_strerror(c));
         state->busy = false;
         cJSON_Delete(json_body);
         free(http_response);
+        free(json_body_string);
         return;
     }
+    cJSON_Delete(json_response);
+    free(json_body_string);
     log_event("http_response", http_response);
 
     // parse the json response
@@ -43,7 +47,6 @@ void register_device(AppState *state ) {
 
     // get device_id from response to start the negotiation protocol https://docs.romm.app/latest/developers/device-sync-protocol/
     state->device_id = cJSON_GetStringValue(cJSON_GetObjectItem(json_response, "device_id"));
-    cJSON_Delete(json_response);
 
 }
 

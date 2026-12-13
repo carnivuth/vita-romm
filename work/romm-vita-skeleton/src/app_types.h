@@ -125,9 +125,9 @@ typedef struct {
 
 typedef struct {
     int id;
-    char name[160];
-    char file_name[192];
-    char cover_url[320];
+    char *name;
+    char *file_name;
+    char *cover_url;
     char cover_path[160];
     long long size_bytes;
     vita2d_texture *cover;

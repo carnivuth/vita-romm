@@ -98,6 +98,8 @@ static int download_progress_cb(void *userdata, curl_off_t dltotal, curl_off_t d
 
 static struct curl_slist *setup_headers(CURL *curl, const AppState *state, const char *url) {
     struct curl_slist *headers = NULL;
+
+
     curl_easy_setopt(curl, CURLOPT_URL, url);
     curl_easy_setopt(curl, CURLOPT_USERAGENT, APP_TITLE "/" ROMM_VITA_VERSION);
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5L);
@@ -112,6 +114,7 @@ static struct curl_slist *setup_headers(CURL *curl, const AppState *state, const
         char auth[320];
         snprintf(auth, sizeof(auth), "Authorization: Bearer %s", state->api_token);
         headers = curl_slist_append(headers, auth);
+        headers = curl_slist_append(headers, "Content-Type: application/json");
         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
     }
     return headers;
@@ -131,12 +134,12 @@ CURLcode http_get(AppState *state, const char *url, char *response, long *code_o
     return code;
 }
 
-CURLcode http_post(AppState *state, const char *url, char *body, char *response, long *code_out) {
+CURLcode http_post(AppState *state, const char *path, char *body, char *response, long *code_out) {
     response[0] = '\0';
     *code_out = 0;
     CURL *curl = curl_easy_init();
     if (!curl) return CURLE_FAILED_INIT;
-    struct curl_slist *headers = setup_headers(curl, state, url);
+    struct curl_slist *headers = setup_headers(curl, state, path);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_string_cb);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, response);
     curl_easy_setopt(curl, CURLOPT_POST, 1L);

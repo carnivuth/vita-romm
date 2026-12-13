@@ -3,7 +3,6 @@
 
 #include "app_types.h"
 
-int parse_platform_defs(const char *json, PlatformDef *platforms, int max_platforms);
 int extract_collection_count(const char *json);
 bool find_cover_url(const char *start, const char *end, char *dst, size_t dst_size);
 long long parse_rom_total_size(const char *json);

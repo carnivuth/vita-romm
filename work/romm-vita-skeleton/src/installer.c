@@ -60,8 +60,7 @@ static void build_install_plan(AppState *state, const PlatformDef *platform, con
     char encoded[240];
     char api_path[300];
     url_encode(encoded, sizeof(encoded), plan->file);
-    snprintf(api_path, sizeof(api_path), "/api/roms/%d/content/%s", rom->id, encoded);
-    build_api_url(plan->url, sizeof(plan->url), state, api_path);
+    snprintf(api_path, sizeof(api_path), "%s/api/roms/%d/content/%s",state->server_url, rom->id, encoded);
 
     mkdir_parent_for_file(plan->path);
     vita_path_part(plan->part_path, sizeof(plan->part_path), plan->path);

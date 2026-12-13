@@ -44,8 +44,8 @@ set(SOURCE_FILES
   src/json_utils.c
   src/job_queue.c
   src/romm_parse_files.c
-  src/romm_parse_platforms.c
   src/romm_parse_roms.c
+  src/roms.c
   src/library_loader.c
   src/livearea.c
   src/net.c
