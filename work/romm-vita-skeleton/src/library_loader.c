@@ -116,6 +116,7 @@ void load_games(AppState *state, int platform_index) {
       rom_index++;
     }
 
+    cJSON_Delete(json_response);
     state->library.count = rom_index;
     state->library.selected = 0;
 
