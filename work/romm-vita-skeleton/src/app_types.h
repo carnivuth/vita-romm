@@ -22,6 +22,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "saves/saves.h"
 
 #include "font_atlas.h"
 
@@ -107,6 +108,10 @@ typedef struct {
     int install_mode;
     int support_level;
     int icon_index;
+
+    bool has_saves;
+    int save_count;
+    SaveEntry saves[MAX_SAVES];
     bool path_configured;
     bool known;
     vita2d_texture *icon;

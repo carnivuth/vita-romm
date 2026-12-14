@@ -36,7 +36,9 @@ set(SOURCE_FILES
   src/vita_fs.c
   src/vita_paths.c
   src/installer.c
-  src/sync_saves.c
+  src/saves/sync_saves.c
+  src/saves/saves.c
+  src/saves/sfo_parser.c
   src/installer_download.c
   src/installer_psx.c
   src/installer_zip.c

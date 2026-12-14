@@ -2,6 +2,7 @@
 #include "app_types.h"
 #include "cJSON.h"
 #include "cover_cache.h"
+#include "saves/saves.h"
 
 
 static void mark_known_platform(PlatformDef *p, SupportLevel support, PlatformIconIndex icon) {
@@ -26,6 +27,9 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
   if (strcmp(platform->slug,"psvita") == 0) {
     snprintf(platform->path, sizeof(platform->path), "%s", state->vita_download_dir);
     platform->install_mode = INSTALL_VITA;
+    platform->save_count = get_save_list(platform->saves, MAX_SAVES, PSVITA_SAVE_ROOT);
+    platform->has_saves = platform->save_count > 0;
+
     mark_known_platform(platform, SUPPORT_MANAGED, ICON_PSVITA); platform->path_configured = true;
 
   }else if (strcmp(platform->slug,"psp") == 0) {
@@ -33,6 +37,8 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
     platform->install_mode = INSTALL_ADRENALINE_PSP;
     mark_known_platform(platform, SUPPORT_MANAGED, ICON_PSP);
     platform->path_configured = true;
+    platform->save_count = get_save_list(platform->saves, MAX_SAVES, PSP_SAVE_ROOT);
+    platform->has_saves = platform->save_count > 0;
 
   }else if (strcmp(platform->slug,"psx") == 0) {
     platform->install_mode = INSTALL_PSX;

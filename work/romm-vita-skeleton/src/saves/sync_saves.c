@@ -1,8 +1,8 @@
-#include "app_types.h"
-#include "net.h"
-#include "vita_fs.h"
-#include "config.h"
-#include "cJSON.h"
+#include "../app_types.h"
+#include "../net.h"
+#include "../vita_fs.h"
+#include "../config.h"
+#include "../cJSON.h"
 #include <psp2/net/net.h>
 
 void register_device(AppState *state ) {

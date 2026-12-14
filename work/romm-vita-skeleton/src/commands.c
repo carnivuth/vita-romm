@@ -1,7 +1,7 @@
 #include "commands.h"
 #include "cover_cache.h"
 #include "installer.h"
-#include "sync_saves.h"
+#include "saves/sync_saves.h"
 #include "library_loader.h"
 #include "livearea.h"
 #include "romm_client.h"
