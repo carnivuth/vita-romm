@@ -56,6 +56,9 @@ void ui_draw_games(BitmapFont *font, const AppState *state) {
         (rom->is_synced)? COLOR_GOOD:RGBA8(52, 58, 68, 255),
         (rom->is_synced)? COLOR_BG:COLOR_MUTED
         );
+    if (rom->has_save) {
+        ui_draw_badge(font, badge_x, 260, rom->save.title_id, RGBA8(52, 58, 68, 255), COLOR_MUTED);
+    }
 
     ui_draw_panel(438, 326, 420, 2, RGBA8(45, 56, 72, 255));
     if (state->busy) {

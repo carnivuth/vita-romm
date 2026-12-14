@@ -50,13 +50,14 @@ void ui_draw_status_footer(BitmapFont *font, const AppState *state) {
         }
     } else if (state->view == VIEW_GAMES) {
         const PlatformDef *p = &state->catalog.platforms[state->catalog.selected];
+        const RomItem *r = &state->library.roms[state->library.selected];
         ui_draw_button_hint(font, 42, 500, "L/R", "Browse", COLOR_ACCENT);
         ui_draw_button_hint(font, 216, 500, "SQ", "List", COLOR_ACCENT);
         if (p->support_level != SUPPORT_PATH_REQUIRED) {
             ui_draw_button_hint(font, 350, 500, "X", "Install", COLOR_GOOD);
             ui_draw_button_hint(font, 502, 500, "SEL", "Poster", COLOR_ACCENT);
             ui_draw_button_hint(font, 676, 500, "O", "Back", COLOR_WARN);
-            if(p->has_saves)ui_draw_button_hint(font, 800, 500, "TRI", "Sync", COLOR_GOOD);
+            if(r->has_save)ui_draw_button_hint(font, 800, 500, "TRI", "Sync", COLOR_GOOD);
         } else {
             ui_draw_button_hint(font, 350, 500, "SEL", "Poster", COLOR_ACCENT);
             ui_draw_button_hint(font, 524, 500, "O", "Back", COLOR_WARN);

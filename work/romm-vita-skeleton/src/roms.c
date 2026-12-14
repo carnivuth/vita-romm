@@ -1,10 +1,11 @@
 #include "roms.h"
+#include "saves/saves.h"
 #include "vita_fs.h"
 #include "cover_cache.h"
 #include "app_types.h"
 #include "cJSON.h"
 
-void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
+void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom,PlatformDef *p){
 
   rom->id = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "id"));
 
@@ -28,7 +29,11 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
   rom->is_synced = false;
 
   load_and_cache_icon(state, rom->cover_url, rom->cover_path, &(rom->cover));
+  if (p->has_saves){
+    search_save_by_title(p->saves, p->save_count, rom);
+  }
 }
+
 
 void free_rom(RomItem *rom){
 

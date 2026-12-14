@@ -112,7 +112,7 @@ void load_games(AppState *state, int platform_index) {
 
     cJSON_ArrayForEach(json_rom,json_roms){
       log_event("parsing platform:", cJSON_Print(json_rom));
-      parse_rom_from_json(state,json_rom,&(state->library.roms[rom_index]));
+      parse_rom_from_json(state,json_rom,&(state->library.roms[rom_index]),p);
       rom_index++;
     }
 

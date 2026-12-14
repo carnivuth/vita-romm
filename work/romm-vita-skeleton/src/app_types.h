@@ -22,7 +22,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "saves/saves.h"
 
 #include "font_atlas.h"
 
@@ -58,6 +57,9 @@
 #define UI_FONT_BASE_SIZE 32.0f
 #define VITA_FILE_MODE (SCE_S_IRUSR | SCE_S_IWUSR | SCE_S_IRSYS | SCE_S_IWSYS)
 #define VITA_DIR_MODE (SCE_S_IRWXU | SCE_S_IRWXS)
+#define PSVITA_SAVE_ROOT "ux0:user/00/savedata"
+#define PSP_SAVE_ROOT "ux0:pspemu/PSP/SAVEDATA"
+#define MAX_SAVES 512
 
 typedef enum {
     VIEW_LOADING,
@@ -93,6 +95,13 @@ typedef enum {
     ICON_N64,
     ICON_FALLBACK
 } PlatformIconIndex;
+
+typedef struct {
+    char title_id[16];
+    char title[128];
+    SceDateTime mtime;   // last modified time of the save's param.sfo
+    int has_mtime;       // 0 if the stat failed
+} SaveEntry;
 
 typedef struct {
 
@@ -140,6 +149,8 @@ typedef struct {
     bool is_downloaded;
     bool is_installed;
     bool is_synced;
+    bool has_save;
+    SaveEntry save;
 } RomItem;
 
 typedef struct {

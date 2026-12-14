@@ -5,6 +5,7 @@
 #include <psp2/rtc.h>   // SceDateTime
 #include "saves.h"
 #include "sfo_parser.h"
+#include "../app_types.h"
 
 
 int get_save_list(SaveEntry *list, int max,char * save_root) {
@@ -43,4 +44,19 @@ int get_save_list(SaveEntry *list, int max,char * save_root) {
 
     sceIoDclose(dfd);
     return n;
+}
+
+int search_save_by_title(SaveEntry *list, int count, RomItem *rom) {
+    for (int i = 0; i < count; i++) {
+        if (
+            strcmp(list[i].title, rom->name) == 0 ||
+            strstr(list[i].title, rom->name) != NULL ||
+            strstr(rom->name, list[i].title) != NULL
+          ){
+
+          rom->has_save = true;
+          rom->save=list[i];
+        }
+    }
+    return -1;
 }
