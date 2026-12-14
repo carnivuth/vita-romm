@@ -12,8 +12,12 @@ static void mark_known_platform(PlatformDef *p, SupportLevel support, PlatformIc
 
 void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platform){
 
-  platform->slug = cJSON_GetStringValue(cJSON_GetObjectItem(json, "slug"));
-  platform->label = cJSON_GetStringValue(cJSON_GetObjectItem(json, "display_name"));
+  platform->slug = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "slug"))) + 1);
+  platform->label = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "display_name"))) + 1);
+
+  snprintf(platform->slug, sizeof(platform->slug), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "slug")));
+  snprintf(platform->label, sizeof(platform->label), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "display_name")));
+
   platform->id = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "id"));
   platform->rom_count = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "rom_count"));
 

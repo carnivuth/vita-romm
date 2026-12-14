@@ -12,11 +12,11 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
   rom->file_name = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name"))) + 1);
   rom->cover_url = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover"))) + 1);
 
-  strcpy(rom->name ,cJSON_GetStringValue(cJSON_GetObjectItem(json, "name")));
-  strcpy(rom->file_name , cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name")));
-  strcpy(rom->cover_url , cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover")));
-
+  snprintf(rom->name, sizeof(rom->name), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "name")));
+  snprintf(rom->file_name, sizeof(rom->file_name), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name")));
+  snprintf(rom->cover_url, sizeof(rom->cover_url), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover")));
   snprintf(rom->cover_path, sizeof(rom->cover_path), "%s/%s_%d.png", POSTER_CACHE_DIR, cJSON_GetStringValue(cJSON_GetObjectItem(json, "platform_slug")), rom->id);
+
   rom->size_bytes = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "fs_size_bytes"));
   rom->is_downloaded = false;
   rom->is_installed = false;
@@ -24,7 +24,9 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
 
   load_and_cache_icon(state, rom->cover_url, rom->cover_path, &(rom->cover));
 }
+
 void free_rom(RomItem *rom){
+
   if(rom->name != NULL){
     free(rom->name);
     rom->name = NULL;
