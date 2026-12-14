@@ -16,13 +16,25 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
   rom->is_installed = false;
   rom->is_synced = false;
 
-  // check if rom has values, unload them to avoid strange behaviour
-  if (rom->cover != NULL) {
-    //vita2d_free_texture(rom->cover);
-    //rom->cover = NULL;
+  load_and_cache_icon(state, rom->cover_url, rom->cover_path, &(rom->cover));
+}
+void free_rom(RomItem *rom){
+  if(rom->name != NULL){
+    free(rom->name);
+    rom->name = NULL;
+  }
+  if(rom->cover_url != NULL){
+    free(rom->cover_url);
+    rom->cover_url = NULL;
+  }
+  if(rom->file_name != NULL){
+    free(rom->file_name);
+    rom->file_name = NULL;
+  }
+  if(rom->cover != NULL){
+    vita2d_free_texture(rom->cover);
+    rom->cover = NULL;
   }
 
-  load_and_cache_icon(state, rom->cover_url, rom->cover_path, &(rom->cover));
-  if(!rom->cover) log_event("error","asdrubale");
 }
 

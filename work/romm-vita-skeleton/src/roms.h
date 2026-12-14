@@ -5,5 +5,6 @@
 #include "cJSON.h"
 
 void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom);
+void free_rom(RomItem *rom);
 
 #endif

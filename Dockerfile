@@ -4,7 +4,6 @@ COPY work/romm-vita-skeleton/assets /workspace/assets
 COPY work/romm-vita-skeleton/CMakeLists.txt /workspace/CMakeLists.txt
 COPY work/romm-vita-skeleton/scripts /workspace/scripts
 COPY work/romm-vita-skeleton/src /workspace/src
-COPY work/romm-vita-skeleton/test /workspace/test
 
 FROM deps AS build
 WORKDIR /workspace

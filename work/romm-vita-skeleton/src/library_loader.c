@@ -106,6 +106,7 @@ void load_games(AppState *state, int platform_index) {
     int rom_index =0;
     cJSON_ArrayForEach(json_rom,json_roms){
       log_event("parsing platform:", cJSON_Print(json_rom));
+      free_rom(&(state->library.roms[rom_index])); // Free any existing data in the rom slot before parsing new data
       parse_rom_from_json(state,json_rom,&(state->library.roms[rom_index]));
       rom_index++;
     }
