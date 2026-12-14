@@ -4,7 +4,7 @@ compile_commands.json: Dockerfile work/romm-vita-skeleton
 		--target compile_commands.json \
 		--output=. \
 		.
-vita_romm.vpk: Dockerfile work/romm-vita-skeleton
+vita_romm.vpk: Dockerfile work/romm-vita-skeleton/src/*
 	docker build \
 		--tag vita-romm-builder:local \
 		--target vita_romm.vpk \
