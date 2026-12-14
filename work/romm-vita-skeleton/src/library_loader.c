@@ -77,7 +77,7 @@ void load_games(AppState *state, int platform_index) {
     long http_code = 0;
     cJSON   *json_response = NULL;
     char *http_response = (char *)malloc(HTTP_RESPONSE_MAX + 1);
-    int url_size = strlen(state->server_url) + strlen("/api/roms?platform_ids=") + 2;
+    int url_size = strlen(state->server_url) + strlen("/api/roms?platform_ids=") + sizeof(int) + 1;
     char * url = malloc(url_size);
     url[0]= '\0';
 

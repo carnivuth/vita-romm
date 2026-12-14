@@ -8,13 +8,18 @@ void parse_rom_from_json(AppState *state, cJSON *json, RomItem *rom){
 
   rom->id = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "id"));
 
-  rom->name = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "name"))) + 1);
-  rom->file_name = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name"))) + 1);
-  rom->cover_url = malloc(strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover"))) + 1);
+  int name_size = strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "name"))) + 1;
+  int file_name_size = strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name"))) + 1;
+  int cover_url_size = strlen(cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover"))) + 1;
 
-  snprintf(rom->name, sizeof(rom->name), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "name")));
-  snprintf(rom->file_name, sizeof(rom->file_name), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name")));
-  snprintf(rom->cover_url, sizeof(rom->cover_url), "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover")));
+
+  rom->name = malloc(name_size);
+  rom->file_name = malloc(file_name_size);
+  rom->cover_url = malloc(cover_url_size);
+
+  snprintf(rom->name, name_size, "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "name")));
+  snprintf(rom->file_name, file_name_size, "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "fs_name")));
+  snprintf(rom->cover_url, cover_url_size, "%s", cJSON_GetStringValue(cJSON_GetObjectItem(json, "url_cover")));
   snprintf(rom->cover_path, sizeof(rom->cover_path), "%s/%s_%d.png", POSTER_CACHE_DIR, cJSON_GetStringValue(cJSON_GetObjectItem(json, "platform_slug")), rom->id);
 
   rom->size_bytes = cJSON_GetNumberValue(cJSON_GetObjectItem(json, "fs_size_bytes"));
