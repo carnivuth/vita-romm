@@ -1,9 +1,9 @@
 FROM vitasdk/vitasdk:2026.08-minimal-20261204 AS deps
 RUN vdpm install --noconfirm curl openssl libvita2d libzip zlib xz zstd libjpeg-turbo libpng
-COPY work/romm-vita-skeleton/assets /workspace/assets
-COPY work/romm-vita-skeleton/CMakeLists.txt /workspace/CMakeLists.txt
-COPY work/romm-vita-skeleton/scripts /workspace/scripts
-COPY work/romm-vita-skeleton/src /workspace/src
+COPY assets /workspace/assets
+COPY CMakeLists.txt /workspace/CMakeLists.txt
+COPY scripts /workspace/scripts
+COPY src /workspace/src
 
 FROM deps AS build
 WORKDIR /workspace

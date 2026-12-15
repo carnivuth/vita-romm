@@ -1,17 +1,17 @@
-compile_commands.json: Dockerfile work/romm-vita-skeleton
+compile_commands.json: Dockerfile src/*
 	docker build \
 		--tag vita-romm-builder:local \
 		--target compile_commands.json \
 		--output=. \
 		.
-vita_romm.vpk: Dockerfile work/romm-vita-skeleton/src/*
+vita_romm.vpk: Dockerfile src/*
 	docker build \
 		--tag vita-romm-builder:local \
 		--target vita_romm.vpk \
 		--output=. \
 		.
 
-deploy: Dockerfile work/romm-vita-skeleton
+deploy: Dockerfile src/* CMakeLists.txt
 	docker build \
 		--tag vita-romm-builder:local \
 		--target deploy \
