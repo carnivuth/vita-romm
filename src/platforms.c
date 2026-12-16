@@ -70,9 +70,8 @@ void parse_platform_from_json(AppState *state, cJSON *json, PlatformDef *platfor
     platform->icon_index = ICON_FALLBACK;
   }
 
-
-  snprintf(platform->icon_path, sizeof(platform->icon_path), "%s/%s.%s", PLATFORM_ICON_CACHE_DIR, platform->slug, ".svg");
-  snprintf(platform->icon_url, sizeof(platform->icon_url), "%s/assets/platforms/%s.%s", state->server_url,platform->slug, ".svg");
+  snprintf(platform->icon_path, sizeof(platform->icon_path), "%s/%s.%s", PLATFORM_ICON_DIR, platform->slug, "png");
+  snprintf(platform->icon_url, sizeof(platform->icon_url), "%s/assets/platforms/%s.%s", state->server_url,platform->slug, "svg");
   load_and_cache_icon(state,platform->icon_url,platform->icon_path,&(platform->icon));
 
 }

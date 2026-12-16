@@ -118,17 +118,23 @@ vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} eboot.bin
   NAME ${VITA_APP_NAME}
   FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/icon0.png sce_sys/icon0.png
   FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/inter_atlas.png assets/fonts/inter_atlas.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_psvita.png assets/platforms/platform_psvita.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_psp.png assets/platforms/platform_psp.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_psx.png assets/platforms/platform_psx.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_gba.png assets/platforms/platform_gba.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_gb.png assets/platforms/platform_gb.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_gbc.png assets/platforms/platform_gbc.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_nes.png assets/platforms/platform_nes.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_snes.png assets/platforms/platform_snes.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_genesis.png assets/platforms/platform_genesis.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_n64.png assets/platforms/platform_n64.png
-  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/platform_fallback.png assets/platforms/platform_fallback.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/psvita.png assets/platforms/psvita.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/psp.png assets/platforms/psp.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/psx.png assets/platforms/psx.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/gba.png assets/platforms/gba.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/gb.png assets/platforms/gb.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/gbc.png assets/platforms/gbc.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/nes.png assets/platforms/nes.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/snes.png assets/platforms/snes.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/genesis.png assets/platforms/genesis.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/n64.png assets/platforms/n64.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/3ds.png assets/platforms/3ds.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/nds.png assets/platforms/nds.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/ps2.png assets/platforms/ps2.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/ps3.png assets/platforms/ps3.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/wii.png assets/platforms/wii.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/arcade.png assets/platforms/arcade.png
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/platforms/fallback.png assets/platforms/fallback.png
 )
 
 if(VITA_IP)

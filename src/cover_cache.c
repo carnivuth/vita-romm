@@ -20,11 +20,11 @@ void load_and_cache_icon(AppState *state, char* icon_url, char* icon_path, vita2
             sceIoRemove(icon_path);
         }
     }
-    log_event("loading icon jpeg",icon_path );
-    *icon = vita2d_load_JPEG_file(icon_path);
+    log_event("loading icon png",icon_path );
+    *icon = vita2d_load_PNG_file(icon_path);
     if (!*icon){
-      log_event("loading icon png",icon_path );
-      *icon = vita2d_load_PNG_file(icon_path);
+      log_event("loading icon jpeg",icon_path );
+      *icon = vita2d_load_JPEG_file(icon_path);
     }
 }
 

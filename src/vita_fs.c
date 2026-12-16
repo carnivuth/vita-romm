@@ -102,12 +102,13 @@ void append_install_log(const char *line) {
 }
 
 void log_event(const char *event, const char *detail) {
-    char *line = malloc(strlen(event) + strlen(detail) + 1);
+    int log_size = strlen(event) + strlen(detail) + 3;
+    char *line = malloc(log_size);
     line[0] = '\0';
     if (detail && detail[0]) {
-        snprintf(line, strlen(event) + strlen(detail) + 1, "%s: %s", event, detail);
+        snprintf(line, log_size, "%s: %s", event, detail);
     } else {
-        snprintf(line, strlen(event) + strlen(detail) + 1, "%s", event);
+        snprintf(line, log_size, "%s", event);
     }
     append_install_log(line);
     free(line);

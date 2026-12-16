@@ -31,12 +31,16 @@ void load_platforms(AppState *state) {
     // parse the json response, loop the json array and add elements to the state.catalog.platform array
     json_response = cJSON_Parse(http_response);
     free(http_response);
-    log_event("json_response", cJSON_Print(json_response));
+    char * log = cJSON_PrintUnformatted(json_response);
+    log_event("json_response", log);
+    free(log);
 
     cJSON *json_platform = NULL;
     int platform_index =0;
     cJSON_ArrayForEach(json_platform,json_response){
-      log_event("parsing platform:", cJSON_Print(json_platform));
+      char * log = cJSON_PrintUnformatted(json_platform);
+      log_event("parsing platform:", log);
+      free(log);
       parse_platform_from_json(state,json_platform,&(state->catalog.platforms[platform_index]));
       platform_index++;
     }
@@ -99,7 +103,9 @@ void load_games(AppState *state, int platform_index) {
     // parse the json response, loop the json array and add elements to the state.catalog.platform.roms array
     json_response = cJSON_Parse(http_response);
     free(http_response);
-    log_event("json_response", cJSON_Print(json_response));
+    char * log = cJSON_PrintUnformatted(json_response);
+    log_event("json_response", log);
+    free(log);
     cJSON *json_roms = cJSON_GetObjectItem(json_response, "items");
 
     // Free any existing data in the roms array before parsing new data
@@ -111,7 +117,9 @@ void load_games(AppState *state, int platform_index) {
     int rom_index =0;
 
     cJSON_ArrayForEach(json_rom,json_roms){
-      log_event("parsing platform:", cJSON_Print(json_rom));
+      char * log = cJSON_PrintUnformatted(json_rom);
+      log_event("parsing platform:", log);
+      free(log);
       parse_rom_from_json(state,json_rom,&(state->library.roms[rom_index]),p);
       rom_index++;
     }

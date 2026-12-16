@@ -34,6 +34,7 @@
 #define CONFIG_PATH CONFIG_DIR "/config.txt"
 #define POSTER_CACHE_DIR CONFIG_DIR "/covers"
 #define PLATFORM_ICON_CACHE_DIR CONFIG_DIR "/platform-icons"
+#define PLATFORM_ICON_DIR "ux0:app/" APP_TITLEID "/assets/platforms"
 #define DOWNLOAD_DIR CONFIG_DIR "/downloads"
 #define FONT_RENDERER_NAME "Inter bitmap atlas"
 #define HTTP_RESPONSE_MAX 524287
